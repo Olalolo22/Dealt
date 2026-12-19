@@ -1,0 +1,16 @@
+[toolchain]
+anchor_version = "1.2.2"
+solana_version = "3.1.9"
+
+[features]
+skip-lint = false
+
+[programs.devnet]
+dealt = "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+
+[programs.localnet]
+dealt = "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
