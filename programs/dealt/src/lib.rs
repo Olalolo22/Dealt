@@ -210,3 +210,104 @@ mod layout_tests {
         assert!(compute_seat_payout(ArenaStatus::Live, 100, 50, 0b01, 0, 0, 2).is_err());
     }
 }
+
+/// Writes sample accounts for the web client's decoder check (scripts/test-codec.ts).
+/// Run: DEALT_WRITE_FIXTURES=1 cargo test -p dealt write_client_fixtures
+#[cfg(test)]
+mod client_fixtures {
+    use super::*;
+    use crate::cards::{deal_hand, NO_CARD};
+    use crate::state::{Arena, ArenaStatus, PlayerSeat, SealedHand, Vault};
+
+    fn key(b: u8) -> Pubkey {
+        Pubkey::new_from_array([b; 32])
+    }
+
+    #[test]
+    fn write_client_fixtures() {
+        let mut players = [PlayerSeat::default(); 6];
+        players[0] = PlayerSeat {
+            wallet: key(1),
+            session_key: key(2),
+            realized_pnl: 123_456,
+            plays: 3,
+            last_play_ts: 1_800_000_050,
+            hand: deal_hand(&[9u8; 32], 0),
+            used_mask: 0b1_0101,
+            final_card: 6,
+            final_entry_price: 7_012_345_678,
+        };
+        players[1] = PlayerSeat {
+            wallet: key(3),
+            session_key: key(4),
+            realized_pnl: -98_765,
+            plays: 1,
+            last_play_ts: 1_800_000_040,
+            hand: deal_hand(&[9u8; 32], 1),
+            used_mask: 0b0_0010,
+            final_card: NO_CARD,
+            final_entry_price: 0,
+        };
+        let arena = Arena {
+            room_id: 4_503_599_627_370_501,
+            creator: key(1),
+            price_feed: crate::constants::SOL_USD_FEED,
+            entry_fee: 10_000_000,
+            duration_secs: 60,
+            max_players: 2,
+            status: ArenaStatus::Finished,
+            created_at: 1_800_000_000,
+            deal_requested_at: 1_800_000_005,
+            started_at: 1_800_000_010,
+            ends_at: 1_800_000_070,
+            start_price: 7_000_000_000,
+            last_price: 7_050_000_000,
+            player_count: 2,
+            winner_index: 0,
+            winner_mask: 0b01,
+            players,
+            bump: 251,
+        };
+        let hand = SealedHand {
+            room_id: 4_503_599_627_370_501,
+            seat_index: 1,
+            wallet: key(3),
+            session_key: key(4),
+            hand: deal_hand(&[9u8; 32], 1),
+            dealt: true,
+            used_mask: 0b0_0010,
+            active_card: 3,
+            active_slot: 1,
+            entry_price: 7_020_000_000,
+            sealed: true,
+            bump: 250,
+        };
+        let vault = Vault {
+            room_id: 4_503_599_627_370_501,
+            creator: key(1),
+            entry_fee: 10_000_000,
+            total_pot: 20_000_000,
+            claimed: false,
+            cancelled: false,
+            claimed_mask: 0b01,
+            bump: 249,
+        };
+        let mut a = Vec::new();
+        arena.try_serialize(&mut a).unwrap();
+        let mut h = Vec::new();
+        hand.try_serialize(&mut h).unwrap();
+        let mut v = Vec::new();
+        vault.try_serialize(&mut v).unwrap();
+        if std::env::var("DEALT_WRITE_FIXTURES").is_ok() {
+            let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../app/scripts/fixtures");
+            std::fs::create_dir_all(dir).unwrap();
+            std::fs::write(format!("{dir}/arena.bin"), &a).unwrap();
+            std::fs::write(format!("{dir}/hand.bin"), &h).unwrap();
+            std::fs::write(format!("{dir}/vault.bin"), &v).unwrap();
+            let hands: Vec<String> = (0..6u8)
+                .map(|s| format!("{:?}", deal_hand(&[9u8; 32], s)))
+                .collect();
+            std::fs::write(format!("{dir}/deal.txt"), hands.join("\n")).unwrap();
+        }
+    }
+}

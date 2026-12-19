@@ -1,0 +1,2350 @@
+{
+  "address": "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD",
+  "metadata": {
+    "name": "dealt",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Dealt: rip a pack of trades, play them against the live market, best hand takes the pot"
+  },
+  "instructions": [
+    {
+      "name": "abort_stale_lobby",
+      "docs": [
+        "Solana: any seated player can abort a joined table the creator never started."
+      ],
+      "discriminator": [
+        47,
+        115,
+        74,
+        102,
+        217,
+        105,
+        230,
+        93
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "docs": [
+            "Any seated player's main wallet."
+          ],
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "docs": [
+            "`Account<Arena>` enforces owner == crate::ID, so this only runs while the room",
+            "is still on L1 (never delegated). Delegated rooms use `abort_stale_room` on ER."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "abort_stale_room",
+      "docs": [
+        "Rollup: abort a table that never went live, after the timeout. Unlocks refunds."
+      ],
+      "discriminator": [
+        48,
+        114,
+        196,
+        20,
+        83,
+        157,
+        76,
+        137
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "begin_round",
+      "docs": [
+        "Rollup: start the clock at the live price once every hand is dealt."
+      ],
+      "discriminator": [
+        209,
+        88,
+        27,
+        188,
+        15,
+        243,
+        202,
+        186
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_feed"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "callback_deal_hands",
+      "docs": [
+        "Rollup, VRF only: deal five cards into every sealed hand.",
+        "remaining_accounts: hands in seat order."
+      ],
+      "discriminator": [
+        12,
+        99,
+        179,
+        247,
+        99,
+        153,
+        114,
+        75
+      ],
+      "accounts": [
+        {
+          "name": "vrf_program_identity",
+          "docs": [
+            "Scoped VRF identity PDA, bound to this program. Its presence as a signer proves",
+            "the callback was issued by the VRF program for this program."
+          ],
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "randomness",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancel_room",
+      "docs": [
+        "Solana: cancel a table nobody else joined and refund the creator."
+      ],
+      "discriminator": [
+        91,
+        107,
+        215,
+        178,
+        200,
+        224,
+        241,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_payout",
+      "docs": [
+        "Solana: pay a winner (or a tie share, or a refund) from the vault."
+      ],
+      "discriminator": [
+        127,
+        240,
+        132,
+        62,
+        227,
+        198,
+        146,
+        133
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena",
+          "docs": [
+            "Anchor enforces arena.owner == crate::ID, proving ER undelegation settled on L1."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        },
+        {
+          "name": "seat_index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "create_room",
+      "docs": [
+        "Solana: create a table (2-6 seats; a duel is 2), stake the entry, take seat 0."
+      ],
+      "discriminator": [
+        130,
+        166,
+        32,
+        2,
+        247,
+        120,
+        178,
+        53
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "hand",
+          "docs": [
+            "The creator's private hand (seat 0). Delegated to the private rollup by",
+            "`delegate_hand` in the same transaction."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  97,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        },
+        {
+          "name": "entry_fee",
+          "type": "u64"
+        },
+        {
+          "name": "duration_secs",
+          "type": "i64"
+        },
+        {
+          "name": "max_players",
+          "type": "u8"
+        },
+        {
+          "name": "price_feed",
+          "type": "pubkey"
+        },
+        {
+          "name": "session_key",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "deal_hands",
+      "docs": [
+        "Rollup: seal every hand and request one VRF value to deal the table.",
+        "remaining_accounts: [hands.., permissions..] in seat order."
+      ],
+      "discriminator": [
+        85,
+        87,
+        91,
+        206,
+        106,
+        144,
+        254,
+        9
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Any seated player's wallet or session key."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        },
+        {
+          "name": "client_seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "delegate_hand",
+      "docs": [
+        "Solana: move a player's hand onto the private rollup (same tx as create/join)."
+      ],
+      "discriminator": [
+        67,
+        78,
+        31,
+        57,
+        218,
+        26,
+        110,
+        74
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "The seat's own wallet."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_hand",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "hand"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                8,
+                64,
+                78,
+                121,
+                8,
+                17,
+                78,
+                143,
+                180,
+                22,
+                98,
+                83,
+                91,
+                127,
+                174,
+                106,
+                55,
+                156,
+                188,
+                2,
+                153,
+                33,
+                249,
+                45,
+                184,
+                112,
+                164,
+                14,
+                132,
+                136,
+                52,
+                190
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_hand",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "hand"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_hand",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "hand"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "hand",
+          "docs": [
+            "Unchecked so Anchor does not re-serialize it after the delegation program takes it."
+          ],
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        },
+        {
+          "name": "seat_index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "finish_round",
+      "docs": [
+        "Rollup: the buzzer. Close, reveal, pick the winner, commit back to Solana.",
+        "remaining_accounts: hands in seat order."
+      ],
+      "discriminator": [
+        23,
+        104,
+        163,
+        186,
+        110,
+        225,
+        11,
+        242
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_feed"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "join_room",
+      "docs": [
+        "Solana: join an open table at the next free seat and stake the entry."
+      ],
+      "discriminator": [
+        95,
+        232,
+        188,
+        81,
+        124,
+        130,
+        78,
+        139
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "hand",
+          "docs": [
+            "The joiner's private hand. `seat_index` must be the next free seat (checked below)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  97,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              },
+              {
+                "kind": "arg",
+                "path": "seat_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        },
+        {
+          "name": "session_key",
+          "type": "pubkey"
+        },
+        {
+          "name": "seat_index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "play_card",
+      "docs": [
+        "Rollup: play the card in `slot` (0-4), or `255` to fold to flat."
+      ],
+      "discriminator": [
+        63,
+        150,
+        161,
+        24,
+        68,
+        231,
+        108,
+        9
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "docs": [
+            "The seat's session key or wallet."
+          ],
+          "signer": true
+        },
+        {
+          "name": "arena",
+          "docs": [
+            "Public scoreboard: banked score and number of cards played. No card details."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "hand",
+          "docs": [
+            "The signer's sealed hand."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  97,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "room_id"
+              },
+              {
+                "kind": "account",
+                "path": "hand.seat_index",
+                "account": "SealedHand"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_feed"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        },
+        {
+          "name": "slot",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "start_and_delegate",
+      "docs": [
+        "Solana: the creator locks the table and moves it onto the private rollup.",
+        "remaining_accounts: every hand in seat order, each already delegated."
+      ],
+      "discriminator": [
+        139,
+        194,
+        95,
+        32,
+        34,
+        32,
+        178,
+        251
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                8,
+                64,
+                78,
+                121,
+                8,
+                17,
+                78,
+                143,
+                180,
+                22,
+                98,
+                83,
+                91,
+                127,
+                174,
+                106,
+                55,
+                156,
+                188,
+                2,
+                153,
+                33,
+                249,
+                45,
+                184,
+                112,
+                164,
+                14,
+                132,
+                136,
+                52,
+                190
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_arena",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "arena"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "arena",
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "room_id",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Arena",
+      "discriminator": [
+        243,
+        215,
+        44,
+        44,
+        231,
+        211,
+        232,
+        168
+      ]
+    },
+    {
+      "name": "SealedHand",
+      "discriminator": [
+        73,
+        27,
+        126,
+        81,
+        176,
+        254,
+        78,
+        79
+      ]
+    },
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "CardPlayed",
+      "discriminator": [
+        40,
+        68,
+        226,
+        180,
+        225,
+        171,
+        30,
+        86
+      ]
+    },
+    {
+      "name": "DealRequested",
+      "discriminator": [
+        190,
+        73,
+        45,
+        242,
+        224,
+        133,
+        163,
+        149
+      ]
+    },
+    {
+      "name": "HandDelegated",
+      "discriminator": [
+        191,
+        196,
+        203,
+        73,
+        185,
+        66,
+        244,
+        97
+      ]
+    },
+    {
+      "name": "HandsDealt",
+      "discriminator": [
+        88,
+        94,
+        158,
+        209,
+        53,
+        25,
+        68,
+        11
+      ]
+    },
+    {
+      "name": "LobbyAborted",
+      "discriminator": [
+        39,
+        16,
+        13,
+        43,
+        70,
+        36,
+        15,
+        243
+      ]
+    },
+    {
+      "name": "PayoutClaimed",
+      "discriminator": [
+        200,
+        39,
+        105,
+        112,
+        116,
+        63,
+        58,
+        149
+      ]
+    },
+    {
+      "name": "PlayerJoined",
+      "discriminator": [
+        39,
+        144,
+        49,
+        106,
+        108,
+        210,
+        183,
+        38
+      ]
+    },
+    {
+      "name": "RoomAborted",
+      "discriminator": [
+        111,
+        250,
+        31,
+        47,
+        206,
+        208,
+        201,
+        168
+      ]
+    },
+    {
+      "name": "RoomCancelled",
+      "discriminator": [
+        139,
+        79,
+        156,
+        200,
+        40,
+        164,
+        207,
+        171
+      ]
+    },
+    {
+      "name": "RoomCreated",
+      "discriminator": [
+        9,
+        177,
+        128,
+        166,
+        26,
+        19,
+        14,
+        243
+      ]
+    },
+    {
+      "name": "RoundFinished",
+      "discriminator": [
+        219,
+        203,
+        57,
+        176,
+        225,
+        115,
+        234,
+        93
+      ]
+    },
+    {
+      "name": "RoundStarted",
+      "discriminator": [
+        180,
+        209,
+        2,
+        244,
+        238,
+        48,
+        170,
+        120
+      ]
+    },
+    {
+      "name": "TableLocked",
+      "discriminator": [
+        175,
+        13,
+        79,
+        4,
+        58,
+        44,
+        117,
+        234
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidDuration",
+      "msg": "Round duration must be between 30 and 180 seconds"
+    },
+    {
+      "code": 6001,
+      "name": "InvalidMaxPlayers",
+      "msg": "A table seats between 2 and 6 players"
+    },
+    {
+      "code": 6002,
+      "name": "UnsupportedPriceFeed",
+      "msg": "Unsupported price feed"
+    },
+    {
+      "code": 6003,
+      "name": "RoomNotInLobby",
+      "msg": "Room is not open for joining"
+    },
+    {
+      "code": 6004,
+      "name": "RoomNotDealing",
+      "msg": "Hands have not been requested for this room"
+    },
+    {
+      "code": 6005,
+      "name": "RoomNotDealt",
+      "msg": "Hands have not been dealt yet"
+    },
+    {
+      "code": 6006,
+      "name": "RoomNotLive",
+      "msg": "Round is not live"
+    },
+    {
+      "code": 6007,
+      "name": "RoomNotFinished",
+      "msg": "Room has not finished or been aborted yet"
+    },
+    {
+      "code": 6008,
+      "name": "RoomFull",
+      "msg": "Room is full"
+    },
+    {
+      "code": 6009,
+      "name": "NotEnoughPlayers",
+      "msg": "A table needs at least two players to start"
+    },
+    {
+      "code": 6010,
+      "name": "AlreadyJoined",
+      "msg": "Player already joined this room"
+    },
+    {
+      "code": 6011,
+      "name": "UnauthorizedSigner",
+      "msg": "Signer is not this seat's wallet or session key"
+    },
+    {
+      "code": 6012,
+      "name": "PlayerNotFound",
+      "msg": "Player seat not found in room"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidCardSlot",
+      "msg": "Card slot must be 0-4, or 255 to fold to flat"
+    },
+    {
+      "code": 6014,
+      "name": "CardAlreadyPlayed",
+      "msg": "That card has already been played"
+    },
+    {
+      "code": 6015,
+      "name": "AlreadyFlat",
+      "msg": "Already flat: nothing to fold"
+    },
+    {
+      "code": 6016,
+      "name": "RoundExpired",
+      "msg": "Round timer has already expired"
+    },
+    {
+      "code": 6017,
+      "name": "RoundStillActive",
+      "msg": "Round timer has not ended yet"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidOracleAccount",
+      "msg": "Invalid oracle account owner or layout"
+    },
+    {
+      "code": 6019,
+      "name": "OracleFeedMismatch",
+      "msg": "Oracle price feed does not match room configuration"
+    },
+    {
+      "code": 6020,
+      "name": "StaleOrInvalidPrice",
+      "msg": "Oracle price is non-positive or stale"
+    },
+    {
+      "code": 6021,
+      "name": "AlreadyClaimed",
+      "msg": "Payout or refund for this seat has already been claimed"
+    },
+    {
+      "code": 6022,
+      "name": "WinnerMismatch",
+      "msg": "Recipient account does not match seat wallet"
+    },
+    {
+      "code": 6023,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6024,
+      "name": "CannotCancelWithOthers",
+      "msg": "Room cannot be cancelled once other players have joined"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidArenaAccount",
+      "msg": "Invalid arena account data"
+    },
+    {
+      "code": 6026,
+      "name": "SessionKeyCollision",
+      "msg": "Session key cannot be default or collide with an existing wallet or session key"
+    },
+    {
+      "code": 6027,
+      "name": "StaleTimeoutNotReached",
+      "msg": "Stale room timeout has not elapsed yet"
+    },
+    {
+      "code": 6028,
+      "name": "SeatNotWinner",
+      "msg": "Seat is not eligible for payout in this round"
+    },
+    {
+      "code": 6029,
+      "name": "InvalidHandAccount",
+      "msg": "Hand account does not match this room and seat"
+    },
+    {
+      "code": 6030,
+      "name": "MissingHandAccounts",
+      "msg": "Every seat's hand account (and its permission) must be passed, in seat order"
+    },
+    {
+      "code": 6031,
+      "name": "InvalidPermissionAccount",
+      "msg": "Permission account does not match the hand"
+    }
+  ],
+  "types": [
+    {
+      "name": "Arena",
+      "docs": [
+        "The table. Delegated to MagicBlock's private rollup for the deal and the round, then",
+        "committed back to Solana at the buzzer."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "price_feed",
+            "type": "pubkey"
+          },
+          {
+            "name": "entry_fee",
+            "type": "u64"
+          },
+          {
+            "name": "duration_secs",
+            "type": "i64"
+          },
+          {
+            "name": "max_players",
+            "type": "u8"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ArenaStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "docs": [
+              "Created on Solana; reset when the room moves to the rollup (drives stale-room aborts)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "deal_requested_at",
+            "type": "i64"
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "ends_at",
+            "type": "i64"
+          },
+          {
+            "name": "start_price",
+            "type": "i64"
+          },
+          {
+            "name": "last_price",
+            "type": "i64"
+          },
+          {
+            "name": "player_count",
+            "type": "u8"
+          },
+          {
+            "name": "winner_index",
+            "type": "u8"
+          },
+          {
+            "name": "winner_mask",
+            "docs": [
+              "Bitmask of every seat tied for the best score."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "players",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "PlayerSeat"
+                  }
+                },
+                6
+              ]
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ArenaStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Lobby"
+          },
+          {
+            "name": "Dealing"
+          },
+          {
+            "name": "Dealt"
+          },
+          {
+            "name": "Live"
+          },
+          {
+            "name": "Finished"
+          },
+          {
+            "name": "Aborted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CardPlayed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "realized_pnl",
+            "type": "i64"
+          },
+          {
+            "name": "plays",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DealRequested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "requested_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HandDelegated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "seat_index",
+            "type": "u8"
+          },
+          {
+            "name": "hand",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HandsDealt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "players",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LobbyAborted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "aborted_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "aborted_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PayoutClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "seat_index",
+            "type": "u8"
+          },
+          {
+            "name": "amount_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "realized_pnl",
+            "type": "i64"
+          },
+          {
+            "name": "is_refund",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlayerJoined",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "seat_index",
+            "type": "u8"
+          },
+          {
+            "name": "total_pot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PlayerSeat",
+      "docs": [
+        "A seat on the public scoreboard. During the round it only shows the score banked from",
+        "cards already closed and how many cards were played. The hand itself is filled in at the",
+        "buzzer, when everything is revealed."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "docs": [
+              "Player's main wallet (receives the payout)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "session_key",
+            "docs": [
+              "Temporary key the browser holds for this room, so plays need no wallet popups."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "realized_pnl",
+            "docs": [
+              "Banked score in 1e-6 units (10_000 = +1.00%)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "plays",
+            "docs": [
+              "Cards played so far (folds don't count)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "last_play_ts",
+            "type": "i64"
+          },
+          {
+            "name": "hand",
+            "docs": [
+              "Revealed at the buzzer: the whole hand, which cards were used, and the card held."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "used_mask",
+            "type": "u8"
+          },
+          {
+            "name": "final_card",
+            "type": "u8"
+          },
+          {
+            "name": "final_entry_price",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoomAborted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "aborted_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoomCancelled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "refund",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoomCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "price_feed",
+            "type": "pubkey"
+          },
+          {
+            "name": "entry_fee",
+            "type": "u64"
+          },
+          {
+            "name": "duration_secs",
+            "type": "i64"
+          },
+          {
+            "name": "max_players",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundFinished",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "winner",
+            "type": "pubkey"
+          },
+          {
+            "name": "winner_index",
+            "type": "u8"
+          },
+          {
+            "name": "winner_mask",
+            "type": "u8"
+          },
+          {
+            "name": "winner_pnl",
+            "type": "i64"
+          },
+          {
+            "name": "final_price",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundStarted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "ends_at",
+            "type": "i64"
+          },
+          {
+            "name": "start_price",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealedHand",
+      "docs": [
+        "A player's private hand. Delegated to the private rollup when they join, sealed before the",
+        "deal, so only their wallet and session key can read it until the buzzer."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "seat_index",
+            "type": "u8"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "session_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "hand",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "dealt",
+            "type": "bool"
+          },
+          {
+            "name": "used_mask",
+            "docs": [
+              "Bit i set = card in slot i has been played (each card plays once)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "active_card",
+            "docs": [
+              "Card currently open (NO_CARD = flat)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "active_slot",
+            "type": "u8"
+          },
+          {
+            "name": "entry_price",
+            "docs": [
+              "Price the open card was played at."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "sealed",
+            "docs": [
+              "True once the private permission exists on the rollup."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TableLocked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "arena",
+            "type": "pubkey"
+          },
+          {
+            "name": "validator",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "docs": [
+        "Holds the pot on Solana. Never delegated: the money never leaves Solana."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "room_id",
+            "type": "u64"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "entry_fee",
+            "type": "u64"
+          },
+          {
+            "name": "total_pot",
+            "type": "u64"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "cancelled",
+            "type": "bool"
+          },
+          {
+            "name": "claimed_mask",
+            "docs": [
+              "Bitmask of seats that have already claimed their payout, tie split or refund."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
