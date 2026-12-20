@@ -2,7 +2,7 @@ import { PublicKey } from "@solana/web3.js";
 
 export const DEALT_PROGRAM_ID = new PublicKey(
   process.env.NEXT_PUBLIC_PROGRAM_ID ||
-    "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+    "C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR"
 );
 
 export const DELEGATION_PROGRAM_ID = new PublicKey(

@@ -8,7 +8,7 @@
 
 ## 2. The program keypair
 
-The program address in the code is `ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD`.
+The program address in the code is `C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR`.
 
 - **If you have `dealt-keypair.json`** for that address: put it at `target/deploy/dealt-keypair.json`. Never commit it (`.gitignore` already blocks `*-keypair.json`).
 - **If you'd rather use a new address:** `solana-keygen new -o target/deploy/dealt-keypair.json`, then `anchor keys sync`, and set `NEXT_PUBLIC_PROGRAM_ID` for the app (step 5).
@@ -47,7 +47,7 @@ Optional environment variables (`app/.env.local`):
 
 | Variable | Default |
 |---|---|
-| `NEXT_PUBLIC_PROGRAM_ID` | `ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD` |
+| `NEXT_PUBLIC_PROGRAM_ID` | `C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR` |
 | `NEXT_PUBLIC_SOLANA_RPC` | `https://api.devnet.solana.com` |
 | `NEXT_PUBLIC_TEE_RPC` | `https://devnet-tee.magicblock.app` |
 | `NEXT_PUBLIC_VRF_QUEUE` | `5hBR571xnXppuCPveTrctfTU7tJLSN94nq7kv7FRK5Tc` |

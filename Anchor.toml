@@ -6,10 +6,10 @@ solana_version = "3.1.9"
 skip-lint = false
 
 [programs.devnet]
-dealt = "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+dealt = "C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR"
 
 [programs.localnet]
-dealt = "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+dealt = "C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR"
 
 [provider]
 cluster = "devnet"

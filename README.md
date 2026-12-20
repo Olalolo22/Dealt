@@ -86,7 +86,7 @@ One honest limit: when someone closes a card, their banked score jumps, and the 
 
 | What | Address |
 |---|---|
-| Dealt program | `ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD` |
+| Dealt program | `C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR` |
 | MagicBlock private rollup | `https://devnet-tee.magicblock.app` (needs a sign-in token) |
 | Private rollup validator | `MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo` |
 | MagicBlock VRF program | `Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz` |

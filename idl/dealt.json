@@ -1,5 +1,5 @@
 {
-  "address": "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD",
+  "address": "C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR",
   "metadata": {
     "name": "dealt",
     "version": "0.1.0",
@@ -780,7 +780,7 @@
         },
         {
           "name": "owner_program",
-          "address": "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+          "address": "C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR"
         },
         {
           "name": "delegation_program",
@@ -1335,7 +1335,7 @@
         },
         {
           "name": "owner_program",
-          "address": "ZD8opSjm6JMy2zeHxyTVY9pytYyJbQ2v8AArQyaYZAD"
+          "address": "C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR"
         },
         {
           "name": "delegation_program",
