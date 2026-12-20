@@ -12,7 +12,15 @@ export const viewport: Viewport = {
 const SITE_DESCRIPTION =
   "Rip a pack of trade cards, play them against the live SOL, BTC or ETH price, and the best hand takes the pot. Duel one player or take on a table of six. Fair deals from MagicBlock VRF, sealed hands on MagicBlock's private rollup, stakes on Solana Devnet.";
 
+// Absolute base for link-preview images. Vercel sets VERCEL_PROJECT_PRODUCTION_URL.
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Dealt: rip a pack of trades, play the market",
     template: "%s | Dealt",
