@@ -657,14 +657,21 @@ export default function RoomPage() {
     try {
       const clientSeed = new Uint8Array(32);
       crypto.getRandomValues(clientSeed);
-      const res = await dispatchErTx((payer) =>
-        buildDealHandsIx({
-          payer,
-          roomId,
-          playerCount: arena.playerCount,
-          clientSeed,
-        })
-      );
+      const dealIx = (payer: PublicKey) =>
+        buildDealHandsIx({ payer, roomId, playerCount: arena.playerCount, clientSeed });
+      let res;
+      try {
+        res = await dispatchErTx(dealIx);
+      } catch (firstErr) {
+        // The randomness request names a payer. If the unfunded session key is refused,
+        // retry once with the player's wallet (one approval, still no fee on the rollup).
+        if (!activeSessionKey || !publicKey) throw firstErr;
+        setBusyAction("Approve the deal in your wallet…");
+        res = await sendErWalletTransaction(
+          await getViewerConnection(),
+          new Transaction().add(dealIx(publicKey))
+        );
+      }
       pushLog({ layer: "ER", action: "deal_hands (VRF request)", sig: res.signature, ms: res.latencyMs });
       setBusyAction("MagicBlock VRF is dealing every hand…");
       for (let i = 0; i < 40; i++) {
@@ -689,6 +696,7 @@ export default function RoomPage() {
     publicKey,
     openModal,
     dispatchErTx,
+    sendErWalletTransaction,
     roomId,
     pushLog,
     arenaPda,
