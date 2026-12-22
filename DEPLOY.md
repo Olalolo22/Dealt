@@ -2,7 +2,7 @@
 
 ## 1. Tools
 
-- Solana CLI **3.1.9** (Agave)
+- Solana CLI **4.4.2** (Agave — Devnet requires sBPFv3)
 - Anchor CLI **1.2.2** (`npm i -g @anchor-lang/cli@1.2.2` works)
 - Rust (stable) and Node 20+
 
@@ -17,10 +17,10 @@ The program address in the code is `C123uzcNUPMMSp2cG92HdXab5MSTf9J5dtJySE2hagtR
 
 ```bash
 cargo test -p dealt
-cd programs/dealt && cargo build-sbf && cd ../..
+cd programs/dealt && cargo build-sbf --arch v3 && cd ../..
 ```
 
-(`anchor build` also works. If it fails while parsing a toolchain version, run `cargo build-sbf` directly as above.)
+(`anchor build` also works. If it fails while parsing a toolchain version, run `cargo build-sbf --arch v3` directly as above.)
 
 The program is about 564 KB. Deploying it holds roughly **2.9 SOL** on Devnet as a refundable deposit, plus fees.
 

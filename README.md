@@ -155,9 +155,9 @@ flowchart LR
 <summary><strong>Run it yourself</strong></summary>
 
 ```bash
-# Program: unit tests and build (Solana 3.1.9, Anchor 1.2.2)
+# Program: unit tests and build (Solana 4.4+, Anchor 1.2.2)
 cargo test -p dealt
-cd programs/dealt && cargo build-sbf
+cd programs/dealt && cargo build-sbf --arch v3
 
 # Web app
 cd app
