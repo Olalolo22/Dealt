@@ -1,4 +1,4 @@
-//! Dealt: rip a pack of trades, play them against the live market, best hand takes the pot.
+//! Dealt: rip a pack of cards, play them against the live market, best hand takes the pot.
 //!
 //! Flow
 //! 1. Solana: `create_room` / `join_room` stake into the vault and make each player's sealed

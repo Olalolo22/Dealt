@@ -245,7 +245,7 @@ export function HomeCard() {
     <Frame>
       <Brand />
       <div style={{ display: "flex", flexDirection: "column", fontFamily: "Shoulders", fontWeight: 900, fontSize: 112, lineHeight: 0.92 }}>
-        <span>Rip a pack of trades.</span>
+        <span>Rip a pack of cards.</span>
         <span>Play the market.</span>
         <span style={{ color: C.slateDim }}>Take the pot.</span>
       </div>

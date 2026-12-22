@@ -22,12 +22,12 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dealt: rip a pack of trades, play the market",
+    default: "Dealt: rip a pack of cards, play the market",
     template: "%s | Dealt",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Dealt: rip a pack of trades, play the market",
+    title: "Dealt: rip a pack of cards, play the market",
     description: SITE_DESCRIPTION,
     siteName: "Dealt",
     type: "website",

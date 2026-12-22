@@ -279,7 +279,7 @@ export default function LobbyPage() {
         {/* ── Hero ─────────────────────────────────────────────── */}
         <section aria-labelledby="hero-title">
           <h1 id="hero-title" className="hero-title">
-            <span>Rip a pack of trades.</span>
+            <span>Rip a pack of cards.</span>
             <span>Play the market.</span>
             <span className="ghost">Take the pot.</span>
           </h1>

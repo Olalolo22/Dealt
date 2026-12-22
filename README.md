@@ -1,6 +1,6 @@
 # Dealt
 
-**Rip a pack of trades. Play them against the live market. Best hand takes the pot.**
+**Rip a pack of cards. Play them against the live market. Best hand takes the pot.**
 
 Built for **MagicBlock Solana Blitz v11: Play the Market**. Runs on Solana Devnet with test SOL.
 

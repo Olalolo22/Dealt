@@ -1,7 +1,7 @@
 [package]
 name = "dealt"
 version = "0.1.0"
-description = "Dealt: rip a pack of trades, play them against the live market, best hand takes the pot"
+description = "Dealt: rip a pack of cards, play them against the live market, best hand takes the pot"
 edition = "2021"
 
 [lib]
