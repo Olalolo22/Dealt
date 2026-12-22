@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
 import { TradeCard } from "@/components/TradeCard";
+import { HowToPlay } from "@/components/HowToPlay";
 import { CandleCanvas, TapMarker } from "@/components/CandleCanvas";
 import { useWallet } from "@/lib/wallet";
 import {
@@ -2080,6 +2081,8 @@ export default function RoomPage() {
               </section>
 
               {renderNextMove()}
+
+              {!isTerminal && <HowToPlay live={arena.status === "Live"} />}
 
               {showPad && mySeat && (
                 <section className="card card-body hand-card" aria-label="Your hand">

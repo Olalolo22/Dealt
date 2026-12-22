@@ -2270,3 +2270,15 @@ button.trade-card:active:not(:disabled) {
     display: none;
   }
 }
+
+.how-to ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.how-to .card-title {
+  white-space: nowrap;
+}
